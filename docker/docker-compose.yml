@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  voice-translator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: bilingual-voice-translator
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_HOST=0.0.0.0
+      - FLASK_PORT=5000
+      - FLASK_DEBUG=False
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/config/credentials.json
+    volumes:
+      - ./uploads:/app/uploads
+      - ./config:/app/config
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - translator-network
+
+networks:
+  translator-network:
+    driver: bridge

@@ -1,0 +1,12 @@
+Flask==2.3.3
+Flask-CORS==4.0.0
+Speech-Recognition==3.10.0
+pydub==0.25.1
+Google-Cloud-Text-to-Speech==2.14.1
+Google-Cloud-Translate==3.11.1
+Python-dotenv==1.0.0
+Werkzeug==2.3.7
+requests==2.31.0
+numpy==1.24.3
+scipy==1.11.2
+librosa==0.10.0
